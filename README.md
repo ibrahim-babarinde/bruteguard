@@ -8,7 +8,7 @@ Detects SSH brute force activity in Linux auth logs and sends Telegram alerts. P
 |---|---|---|
 | 5 or more failures from one IP in 5 minutes | High | T1110.001 |
 | 4 or more usernames from one IP in 5 minutes | High | T1110.003 |
-| Successful login after a brute force | Critical | T1110, T1078 |
+| Succesful login after a brute force | Critical | T1110, T1078 |
 
 ## Run
 
