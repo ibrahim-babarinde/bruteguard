@@ -38,6 +38,24 @@ class DetectorTests(unittest.TestCase):
                  for h in range(8)]
         self.assertEqual(run(lines), [])
 
+    def test_distributed_spray_across_ips(self):
+        # 5 different source IPs, 2 failures each, for the same username: each IP
+        # stays under the per-IP threshold, but the username is still being hammered.
+        lines = [
+            f"2026-12-28T10:00:{i:02d}+01:00 lab sshd[1]: Failed password for admin "
+            f"from 198.51.100.{i} port 1 ssh2"
+            for i in range(1, 6)
+        ]
+        self.assertEqual(run(lines), [("distributed_bruteforce", "admin")])
+
+    def test_distributed_spray_stays_quiet_below_threshold(self):
+        lines = [
+            f"2026-12-28T10:00:{i:02d}+01:00 lab sshd[1]: Failed password for admin "
+            f"from 198.51.100.{i} port 1 ssh2"
+            for i in range(1, 5)  # only 4 distinct IPs
+        ]
+        self.assertEqual(run(lines), [])
+
 
 if __name__ == "__main__":
     unittest.main()

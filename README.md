@@ -8,6 +8,7 @@ Detects SSH brute force activity in Linux auth logs and sends Telegram alerts. P
 |---|---|---|
 | 5 or more failures from one IP in 5 minutes | High | T1110.001 |
 | 4 or more usernames from one IP in 5 minutes | High | T1110.003 |
+| 5 or more source IPs targeting one username in 5 minutes | High | T1110 |
 | Successful login after a brute force | Critical | T1110, T1078 |
 
 ## Run
@@ -44,6 +45,5 @@ Detector watching `journalctl` on a Kali VM while Hydra brute forces the local S
 
 ## Known gaps
 
-- Distributed attacks (many IPs, few tries each) are not detected.
 - Slow attacks below the threshold are missed.
 - OpenSSH "message repeated" lines and PAM-only failures are not counted.
