@@ -1,6 +1,6 @@
 # BruteGuard
 
-Detects SSH brute force activity in Linux auth logs and sends Telegram alerts. Python 3.8+ (3.11+ recommended), no dependencies.
+Detects SSH brute force activity in Linux auth logs and sends Telegram alerts. Python 3.8+ (3.11+ recommended), no dependencies
 
 ## Detections
 
